@@ -118,6 +118,18 @@ class YoutubeConnection < ApplicationRecord
     )
   end
 
+  def clear_oauth_app!
+    update!(
+      google_client_id: nil,
+      encrypted_google_client_secret: nil,
+      google_redirect_uri: nil
+    )
+  end
+
+  def oauth_app_configured?
+    google_client_id.present? && encrypted_google_client_secret.present?
+  end
+
   private
 
   def normalize_google_client_id

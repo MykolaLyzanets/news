@@ -13,19 +13,33 @@ h1.admin__h Settings
     span API secret (autoria ↔ news)
     = f.text_field :autoria_api_secret, value: @setting.autoria_api_secret, autocomplete: 'off'
   h3.admin__h Google OAuth (за замовчуванням для YouTube)
+  - if @setting.google_oauth_configured?
+    p.admin__ok Client ID і Secret збережені (застосовуються для всіх каналів, якщо не задані окремо).
   p.admin__hint
     | Redirect URI у Google Cloud:
     strong = Youtube::Config.redirect_uri
   label
     span Google Client ID
-    = f.text_field :google_client_id, autocomplete: 'off'
+    = f.text_field :google_client_id, value: @setting.google_client_id, autocomplete: 'off'
   label
     span Google Client Secret
     = f.password_field :google_client_secret, value: '', autocomplete: 'new-password', placeholder: (@setting.google_oauth_configured? ? 'Secret збережено — введіть лише для заміни' : '')
   label
     span Redirect URI (опційно)
-    = f.text_field :google_redirect_uri, placeholder: Youtube::Config.redirect_uri, autocomplete: 'off'
+    = f.text_field :google_redirect_uri, value: @setting.google_redirect_uri, placeholder: Youtube::Config.redirect_uri, autocomplete: 'off'
   = f.submit 'Save Autoria / YouTube keys', class: 'admin__btn'
+
+- if @setting.autoria_api_secret.present?
+  .admin__row style="margin-top: 0.75rem;"
+    = button_to 'Видалити API secret', clear_autoria_api_secret_admin_settings_path, method: :delete, class: 'admin__btn admin__btn--danger admin__btn--small', form: { data: { turbo_confirm: 'Повністю видалити Autoria API secret?' } }
+
+- if @setting.google_oauth_configured? || @setting.google_client_id.present? || @setting.google_redirect_uri.present?
+  .admin__row style="margin-top: 0.5rem;"
+    = button_to 'Видалити Google OAuth (ID, Secret, Redirect)', clear_google_oauth_admin_settings_path, method: :delete, class: 'admin__btn admin__btn--danger admin__btn--small', form: { data: { turbo_confirm: 'Повністю видалити збережені Google Client ID, Secret і Redirect URI?' } }
+
+p.admin__hint style="margin-top: 0.5rem;"
+  = link_to 'YouTube канали', admin_youtube_connections_path, class: 'admin__btn admin__btn--ghost'
+  = link_to 'Історія upload', admin_autoria_youtube_uploads_path, class: 'admin__btn admin__btn--ghost'
 
 h2.admin__h Google Sheets — News link
 p.admin__hint
@@ -43,6 +57,10 @@ p.admin__hint
       | У Google Таблиці натисніть «Поділитися» і додайте редактора:
       strong = @setting.google_service_account_email
   = f.submit 'Save', class: 'admin__btn'
+
+- if @setting.google_sheets_service_account_json.present?
+  .admin__row style="margin-top: 0.75rem;"
+    = button_to 'Видалити Service account JSON', clear_google_sheets_admin_settings_path, method: :delete, class: 'admin__btn admin__btn--danger admin__btn--small', form: { data: { turbo_confirm: 'Повністю видалити збережений JSON ключ?' } }
 
 .admin__row
   = button_to 'Sync all live news now', sync_news_links_admin_settings_path, method: :post, class: 'admin__btn', data: { turbo_confirm: 'Перезаписати вкладку всіма опублікованими новинами?' }

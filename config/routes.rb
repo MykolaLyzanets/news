@@ -20,10 +20,19 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root to: 'home#index'
-    resources :youtube_connections, only: %i[index update]
+    resources :youtube_connections, only: %i[index edit update] do
+      member do
+        patch :update_oauth
+        delete :clear_oauth_app
+        delete :disconnect
+      end
+    end
     resources :autoria_youtube_uploads, only: %i[index show]
     resource :settings, only: %i[show update] do
       post :sync_news_links
+      delete :clear_google_oauth
+      delete :clear_autoria_api_secret
+      delete :clear_google_sheets
     end
     resources :sources, except: :show do
       post :fetch, on: :member

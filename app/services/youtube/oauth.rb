@@ -25,31 +25,34 @@ module Youtube
     end
 
     def self.exchange_code!(code, credentials:)
-      response = post(
-        '/token',
-        body: {
-          code: code,
-          client_id: credentials.fetch(:client_id),
-          client_secret: credentials.fetch(:client_secret),
-          redirect_uri: credentials.fetch(:redirect_uri),
-          grant_type: 'authorization_code'
-        }
+      response = token_post(
+        code: code.to_s,
+        client_id: credentials.fetch(:client_id),
+        client_secret: credentials.fetch(:client_secret),
+        redirect_uri: credentials.fetch(:redirect_uri),
+        grant_type: 'authorization_code'
       )
       parse_token_response!(response)
     end
 
     def self.refresh_access_token!(refresh_token, credentials:)
-      response = post(
-        '/token',
-        body: {
-          client_id: credentials.fetch(:client_id),
-          client_secret: credentials.fetch(:client_secret),
-          refresh_token: refresh_token,
-          grant_type: 'refresh_token'
-        }
+      response = token_post(
+        client_id: credentials.fetch(:client_id),
+        client_secret: credentials.fetch(:client_secret),
+        refresh_token: refresh_token.to_s,
+        grant_type: 'refresh_token'
       )
       parse_token_response!(response)
     end
+
+    def self.token_post(params)
+      post(
+        '/token',
+        body: URI.encode_www_form(params),
+        headers: { 'Content-Type' => 'application/x-www-form-urlencoded' }
+      )
+    end
+    private_class_method :token_post
 
     def self.parse_token_response!(response)
       body = response.parsed_response

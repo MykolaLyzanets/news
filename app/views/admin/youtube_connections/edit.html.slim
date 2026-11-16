@@ -1,0 +1,29 @@
+.admin__head
+  .admin__head-copy
+    h1.admin__h OAuth app: #{@connection.display_name}
+    p.admin__muted Client ID і Secret для цього каналу. Токени після збереження — кнопка «Перепідключити».
+  .admin__head-actions
+    = link_to '← Канали', admin_youtube_connections_path, class: 'admin__btn admin__btn--ghost'
+    = link_to 'Глобальні OAuth (Settings)', admin_settings_path, class: 'admin__btn admin__btn--ghost'
+
+.admin__panel
+  = form_with model: @connection, url: update_oauth_admin_youtube_connection_path(@connection), method: :patch, local: true, class: 'admin__form' do |f|
+    label
+      span Google Client ID
+      = f.text_field :google_client_id, class: 'admin__input', autocomplete: 'off'
+    label
+      span Google Client Secret
+      - secret_placeholder = @connection.encrypted_google_client_secret.present? ? 'Secret збережено — введіть лише для заміни' : ''
+      = f.password_field :google_client_secret, class: 'admin__input', autocomplete: 'new-password', placeholder: secret_placeholder
+
+    .admin__form-actions
+      = f.submit 'Збережити', class: 'admin__btn'
+      = link_to 'Скасувати', admin_youtube_connections_path, class: 'admin__btn admin__btn--ghost'
+
+- if @connection.oauth_app_configured? || @connection.google_client_id.present?
+  .admin__row style="margin-top: 1rem;"
+    = button_to 'Видалити Client ID і Secret', clear_oauth_app_admin_youtube_connection_path(@connection), method: :delete, class: 'admin__btn admin__btn--danger admin__btn--small', form: { data: { turbo_confirm: 'Повністю видалити OAuth app для цього каналу?' } }
+
+- if @connection.oauth_token_present?
+  .admin__row
+    = button_to 'Відключити YouTube токени', disconnect_admin_youtube_connection_path(@connection), method: :delete, class: 'admin__btn admin__btn--danger admin__btn--small', form: { data: { turbo_confirm: 'Видалити access/refresh токени? Потрібне перепідключення OAuth.' } }

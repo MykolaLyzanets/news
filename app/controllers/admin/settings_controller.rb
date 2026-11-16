@@ -15,6 +15,21 @@ module Admin
       end
     end
 
+    def clear_google_oauth
+      SiteSetting.current.clear_google_oauth!
+      redirect_to admin_settings_path, notice: 'Google Client ID, Secret і Redirect URI видалено'
+    end
+
+    def clear_autoria_api_secret
+      SiteSetting.current.clear_autoria_api_secret!
+      redirect_to admin_settings_path, notice: 'Autoria API secret видалено'
+    end
+
+    def clear_google_sheets
+      SiteSetting.current.clear_google_sheets!
+      redirect_to admin_settings_path, notice: 'Google Sheets JSON видалено'
+    end
+
     def sync_news_links
       unless GoogleSheets::Config.configured?
         redirect_to admin_settings_path, alert: 'Додайте JSON service account у налаштуваннях'

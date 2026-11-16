@@ -76,6 +76,11 @@ p.admin__hint
               - if c.google_client_id.present?
                 p.admin__meta OAuth app: …#{c.google_client_id.to_s.last(12)}
             td.admin__actions
+              = link_to 'OAuth app', edit_admin_youtube_connection_path(c), class: 'admin__btn admin__btn--ghost admin__btn--small'
+              - if c.oauth_app_configured? || c.google_client_id.present?
+                = button_to '× OAuth', clear_oauth_app_admin_youtube_connection_path(c), method: :delete, class: 'admin__btn admin__btn--danger admin__btn--small', form: { data: { turbo_confirm: 'Видалити Client ID/Secret?' } }
+              - if c.oauth_token_present?
+                = button_to '× токен', disconnect_admin_youtube_connection_path(c), method: :delete, class: 'admin__btn admin__btn--ghost admin__btn--small', form: { data: { turbo_confirm: 'Відключити токени?' } }
               = form_with url: youtube_oauth_connect_path, method: :post, local: true do
                 = hidden_field_tag :youtube_connection_id, c.id
                 = hidden_field_tag :autoria_youtube_connection_id, c.autoria_youtube_connection_id

@@ -5,6 +5,7 @@ class SiteSetting < ApplicationRecord
 
   before_validation :normalize_google_sheets_service_account_json
   before_validation :strip_oauth_fields
+  before_save :clear_google_client_secret_without_id
   validate :google_sheets_service_account_json_format
   validates :google_redirect_uri, format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]) }, allow_blank: true
 
@@ -36,6 +37,22 @@ class SiteSetting < ApplicationRecord
     google_client_id.present? && google_client_secret.present?
   end
 
+  def clear_google_oauth!
+    update!(
+      google_client_id: nil,
+      encrypted_google_client_secret: nil,
+      google_redirect_uri: nil
+    )
+  end
+
+  def clear_autoria_api_secret!
+    update!(encrypted_autoria_api_secret: nil)
+  end
+
+  def clear_google_sheets!
+    update!(google_sheets_service_account_json: nil)
+  end
+
   def google_service_account_email
     parsed_google_service_account&.fetch('client_email', nil)
   end
@@ -54,6 +71,10 @@ class SiteSetting < ApplicationRecord
   def strip_oauth_fields
     self.google_client_id = google_client_id.to_s.strip.presence
     self.google_redirect_uri = google_redirect_uri.to_s.strip.presence
+  end
+
+  def clear_google_client_secret_without_id
+    self.encrypted_google_client_secret = nil if google_client_id.blank?
   end
 
   def normalize_google_sheets_service_account_json
