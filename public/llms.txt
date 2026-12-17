@@ -3,7 +3,6 @@
 > Lyzfol is an English-language news website covering world, politics, business, technology, science, culture and sport.
 
 Website: https://lyzfol.com/
-Publisher: Mykola Lyzanets
 Contact: https://lyzfol.com/contact
 About: https://lyzfol.com/about
 
