@@ -102,7 +102,10 @@ class Post < ApplicationRecord
   end
 
   def meta_description
-    "Read about #{title}. #{category.name}"
+    plain = ActionController::Base.helpers.strip_tags(intro.presence || text.to_s).squish
+    return "#{title}." if plain.blank?
+
+    plain.truncate(155, omission: '…', separator: ' ')
   end
 
   def lead_in

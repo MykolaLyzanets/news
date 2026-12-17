@@ -1,0 +1,30 @@
+section.legal
+  .container.legal__wrap
+    p.kicker.kicker--accent Contact
+    h1.legal__title Contact Lyzfol
+    p.legal__updated Publisher and reader inquiries
+
+    .legal__body
+      p Use this page to reach Lyzfol about corrections, story questions, or publisher matters.
+
+      h2 Email
+      p
+        | Write to 
+        = mail_to 'lyzfol@gmail.com', 'lyzfol@gmail.com'
+        | .
+
+      h2 What to include
+      ul
+        li The article URL, if your message is about a specific story
+        li A short description of the question or correction
+        li Your preferred contact email for a reply
+
+      h2 About the site
+      p
+        | Learn more on the 
+        = link_to 'About page', about_path
+        | , or read our 
+        = link_to 'Privacy Policy', privacy_path
+        |  and 
+        = link_to 'Terms', terms_path
+        | .

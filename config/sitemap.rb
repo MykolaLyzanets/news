@@ -7,6 +7,8 @@ SitemapGenerator::Sitemap.include_root = false
 
 SitemapGenerator::Sitemap.create do
   add root_path, changefreq: 'hourly', priority: 1.0, lastmod: Post.visible.maximum(:updated_at)
+  add about_path, changefreq: 'monthly', priority: 0.4
+  add contact_path, changefreq: 'monthly', priority: 0.4
   add privacy_path, changefreq: 'yearly', priority: 0.3
   add terms_path, changefreq: 'yearly', priority: 0.3
 

@@ -3,15 +3,15 @@
 module NewsDesk
   class Config
     def self.daily_limit
-      int('NEWS_DAILY_POST_LIMIT', 20)
+      int('NEWS_DAILY_POST_LIMIT', 8)
     end
 
     def self.per_category_limit
-      int('NEWS_PER_CATEGORY_LIMIT', 3)
+      int('NEWS_PER_CATEGORY_LIMIT', 2)
     end
 
     def self.daily_target
-      int('NEWS_DAILY_TARGET', 15)
+      int('NEWS_DAILY_TARGET', 6)
     end
 
     def self.match_threshold
@@ -55,7 +55,7 @@ module NewsDesk
     end
 
     def self.min_publish_words
-      int('NEWS_MIN_PUBLISH_WORDS', 120)
+      int('NEWS_MIN_PUBLISH_WORDS', 350)
     end
 
     def self.quota_lock

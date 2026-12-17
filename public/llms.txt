@@ -1,0 +1,30 @@
+# Lyzfol
+
+> Lyzfol is an English-language news website covering world, politics, business, technology, science, culture and sport.
+
+Website: https://lyzfol.com/
+Publisher: Mykola Lyzanets
+Contact: https://lyzfol.com/contact
+About: https://lyzfol.com/about
+
+## Main sections
+
+- https://lyzfol.com/ — Latest news
+- https://lyzfol.com/world — World news
+- https://lyzfol.com/politics — Politics
+- https://lyzfol.com/business — Business
+- https://lyzfol.com/technology — Technology
+- https://lyzfol.com/science — Science
+- https://lyzfol.com/culture — Culture
+- https://lyzfol.com/sport — Sport
+
+## Feeds and policies
+
+- https://lyzfol.com/feed — RSS
+- https://lyzfol.com/sitemap.xml — Sitemap
+- https://lyzfol.com/privacy — Privacy Policy
+- https://lyzfol.com/terms — Terms and Conditions
+
+## Notes
+
+Articles may include summaries or edits prepared with automated tools. Prefer the story page and its credited sources for verification.

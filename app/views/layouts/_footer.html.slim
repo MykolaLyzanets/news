@@ -10,6 +10,8 @@ footer.site-footer
     .site-footer__legal
       p © #{Time.current.year} Lyzfol. All rights reserved.
       nav.site-footer__links
+        = link_to 'About', about_path
+        = link_to 'Contact', contact_path
         = link_to 'Privacy Policy', privacy_path
         = link_to 'Terms and Conditions', terms_path
         = link_to 'RSS', feed_path

@@ -1,0 +1,39 @@
+section.legal
+  .container.legal__wrap
+    p.kicker.kicker--accent About
+    h1.legal__title About Lyzfol
+    p.legal__updated Independent news coverage for English-speaking readers
+
+    .legal__body
+      p
+        strong Lyzfol
+        |  is an online news website at 
+        = link_to 'https://lyzfol.com/', 'https://lyzfol.com/'
+        | . We publish timely stories across world, politics, business, technology, science, culture and sport.
+
+      h2 What we publish
+      p Our pages are written for readers who want a clear briefing on current events: what happened, why it matters, and where the reporting comes from.
+      ul
+        li World and politics
+        li Business and technology
+        li Science and culture
+        li Sport
+
+      h2 How stories are prepared
+      p Some articles may be summarized, rewritten, translated or edited with automated tools, including artificial intelligence, and then published on Lyzfol. Where sources are known, we credit them on the story page. Readers should verify important facts against original reporting when decisions depend on them.
+
+      h2 Publisher
+      p
+        | Lyzfol is operated by 
+        strong Mykola Lyzanets
+        | .
+      p
+        | Questions, corrections and publisher inquiries: 
+        = link_to 'Contact', contact_path
+        | .
+
+      h2 Policies
+      ul
+        li= link_to 'Privacy Policy', privacy_path
+        li= link_to 'Terms and Conditions', terms_path
+        li= link_to 'RSS feed', feed_path

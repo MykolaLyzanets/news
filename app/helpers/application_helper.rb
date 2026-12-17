@@ -107,24 +107,32 @@ module ApplicationHelper
 
   def page_title
     return 'Page not found | Lyzfol' if not_found_page?
-    return "#{@post.category.name}: #{@post.title}" if article_page?
+    return "#{@post.title} | Lyzfol" if article_page?
     return "#{@topic.name} | Lyzfol" if topic_page?
     if controller_name == 'pages'
+      return 'About | Lyzfol' if action_name == 'about'
+      return 'Contact | Lyzfol' if action_name == 'contact'
       return 'Privacy Policy | Lyzfol' if action_name == 'privacy'
       return 'Terms and Conditions | Lyzfol' if action_name == 'terms'
     end
     if controller_name == 'categories'
-      base = "#{category_seo_name} News, Trends & Expert Insights"
+      base = "#{category_seo_name} News | Lyzfol"
       return @page.to_i > 1 ? "#{base} — Page #{@page}" : base
     end
 
-    'Latest News, Business Insights & Expert Articles'
+    'Lyzfol — World, Politics, Business, Technology & More News'
   end
 
   def page_description
     return 'The page you requested is not available on Lyzfol.' if not_found_page?
     return @post.meta_description if article_page?
-    return "Lyzfol coverage related to #{@topic.name}." if topic_page?
+    return "Lyzfol news coverage related to #{@topic.name}." if topic_page?
+    if controller_name == 'pages' && action_name == 'about'
+      return 'Learn what Lyzfol covers, who publishes the site, and how news stories are prepared for readers.'
+    end
+    if controller_name == 'pages' && action_name == 'contact'
+      return 'Contact Lyzfol for questions about the news site, corrections, or publisher inquiries.'
+    end
     if controller_name == 'pages' && action_name == 'privacy'
       return 'How Lyzfol collects, uses and protects personal information when you read news on lyzfol.com.'
     end
@@ -132,10 +140,10 @@ module ApplicationHelper
       return 'Terms and conditions for using Lyzfol, including news content, acceptable use, intellectual property and liability limits.'
     end
     if controller_name == 'categories'
-      return "Explore the latest #{category_seo_name.downcase} news, industry trends, expert insights and practical analysis covering the topics, companies and developments that matter."
+      return "Latest #{category_seo_name.downcase} news from Lyzfol — headlines, context and updates on the stories that matter."
     end
 
-    'Discover the latest news, expert insights, industry trends and practical perspectives across business, technology, finance, marketing and more.'
+    'Lyzfol publishes timely news across world, politics, business, technology, science, culture and sport.'
   end
 
   def article_page?
@@ -178,6 +186,10 @@ module ApplicationHelper
       crumbs << { name: category_seo_name, url: canonical_url }
     elsif topic_page?
       crumbs << { name: @topic.name, url: canonical_url }
+    elsif controller_name == 'pages' && action_name == 'about'
+      crumbs << { name: 'About', url: canonical_url }
+    elsif controller_name == 'pages' && action_name == 'contact'
+      crumbs << { name: 'Contact', url: canonical_url }
     elsif controller_name == 'pages' && action_name == 'privacy'
       crumbs << { name: 'Privacy Policy', url: canonical_url }
     elsif controller_name == 'pages' && action_name == 'terms'

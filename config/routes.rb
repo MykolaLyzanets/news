@@ -71,6 +71,8 @@ Rails.application.routes.draw do
   end
 
   root 'home#index'
+  get 'about', to: 'pages#about', as: :about
+  get 'contact', to: 'pages#contact', as: :contact
   get 'privacy', to: 'pages#privacy', as: :privacy
   get 'terms', to: 'pages#terms', as: :terms
   get 'feed', to: 'feeds#show', defaults: { format: :rss }, as: :feed

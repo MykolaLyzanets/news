@@ -117,16 +117,11 @@ module NewsDesk
     end
 
     def gathered?(event)
-      unique_sources(event) >= 2 || waited?(event)
+      unique_sources(event) >= 2
     end
 
     def unique_sources(event)
       event.source_articles.map(&:source_id).uniq.size
-    end
-
-    def waited?(event)
-      seen = event.first_seen_at
-      seen.present? && seen <= Config.wait_minutes.minutes.ago
     end
 
     def finalize_new(event, payload)

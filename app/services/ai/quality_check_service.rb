@@ -41,11 +41,14 @@ module Ai
 
     def prompt(event, article)
       <<~TEXT
-        Check this news article against the facts. Flag invented claims or copied source sentences.
+        Check this news article against the facts.
+        Fail if it invents claims, copies source sentences, or is only a thin
+        paraphrase with no useful context beyond the obvious headline facts.
+        Pass only if it is accurate and meaningfully useful to a reader.
         JSON only: {"pass":true,"reason":""}
         Facts: #{event.facts.to_json}
         Article title: #{article[:title]}
-        Article text: #{article[:text].to_s.truncate(2_000)}
+        Article text: #{article[:text].to_s.truncate(3_500)}
       TEXT
     end
 
